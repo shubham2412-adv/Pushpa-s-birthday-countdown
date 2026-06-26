@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Pushpa 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --midnight: #080818;
+      --deep: #0E0E28;
+      --rose-gold: #C9956C;
+      --blush: #F2C4B2;
+      --champagne: #F5E6D3;
+      --pearl: #FAF8F5;
+      --muted: rgba(242, 196, 178, 0.45);
+      --glow: rgba(201, 149, 108, 0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--midnight);
+      color: var(--champagne);
+      font-family: 'Cormorant Garant', Georgia, serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── CANVAS PETALS ── */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.6rem, 2.5vw, 0.75rem);
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 1.4rem;
+      opacity: 0.9;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.8rem, 14vw, 9rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, var(--champagne) 0%, var(--rose-gold) 45%, var(--blush) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 4vw, 1.6rem);
+      color: var(--blush);
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+      opacity: 0.85;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      position: relative;
+      z-index: 1;
+      padding: 3rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.6rem, 2.5vw, 0.72rem);
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 2.5rem;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: clamp(0.8rem, 3vw, 2rem);
+      flex-wrap: nowrap;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .countdown-ring {
+      position: relative;
+      width: clamp(72px, 18vw, 110px);
+      height: clamp(72px, 18vw, 110px);
+    }
+
+    .countdown-ring svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(201, 149, 108, 0.15);
+      stroke-width: 2.5;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--rose-gold);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s ease;
+      filter: drop-shadow(0 0 4px rgba(201,149,108,0.6));
+    }
+
+    .countdown-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 5vw, 2.4rem);
+      font-weight: 600;
+      color: var(--champagne);
+    }
+
+    .countdown-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.52rem, 1.8vw, 0.65rem);
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      opacity: 0.8;
+    }
+
+    .birthday-msg {
+      margin-top: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3.5vw, 1.35rem);
+      color: var(--blush);
+      opacity: 0.8;
+    }
+
+    /* ── SECTIONS SHARED ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 3.5rem 1.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    section .section-label { margin-bottom: 2rem; }
+
+    /* ── PHOTOS ── */
+    .photos-section {
+      max-width: 760px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(0.5rem, 2vw, 0.9rem);
+    }
+
+    .photo-slot {
+      aspect-ratio: 3/4;
+      border-radius: 6px;
+      background: rgba(201, 149, 108, 0.06);
+      border: 1px solid rgba(201, 149, 108, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+    }
+
+    .photo-slot:hover { border-color: var(--rose-gold); transform: translateY(-3px); }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      display: none;
+    }
+
+    .photo-slot .slot-icon {
+      font-size: 1.5rem;
+      opacity: 0.3;
+    }
+
+    .photo-slot .slot-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      opacity: 0.5;
+    }
+
+    .photo-slot input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── MUSIC PLAYER ── */
+    .music-player {
+      background: rgba(201, 149, 108, 0.05);
+      border: 1px solid rgba(201, 149, 108, 0.2);
+      border-radius: 12px;
+      padding: 1.8rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .music-artwork {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(201,149,108,0.1);
+      border: 1px solid rgba(201,149,108,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      transition: transform 4s linear;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .music-artwork.spinning { animation: spin 8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .music-info { text-align: center; }
+
+    .music-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--champagne);
+      font-style: italic;
+    }
+
+    .music-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--rose-gold);
+      opacity: 0.7;
+      margin-top: 0.3rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 2px;
+      background: rgba(201,149,108,0.15);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose-gold), var(--blush));
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+
+    .time-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      color: var(--rose-gold);
+      opacity: 0.6;
+      margin-top: -0.5rem;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--rose-gold);
+      opacity: 0.7;
+      font-size: 1.2rem;
+      transition: opacity 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .ctrl-btn:hover { opacity: 1; transform: scale(1.1); }
+
+    .play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-gold), var(--blush));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--midnight);
+      box-shadow: 0 0 20px rgba(201,149,108,0.35);
+    }
+
+    .upload-song-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      background: none;
+      border: 1px solid rgba(201,149,108,0.3);
+      padding: 0.5rem 1.2rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-song-btn:hover { background: rgba(201,149,108,0.08); border-color: var(--rose-gold); }
+    .upload-song-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+    audio { display: none; }
+
+    /* ── MESSAGE ── */
+    .message-card {
+      background: rgba(201, 149, 108, 0.04);
+      border: 1px solid rgba(201, 149, 108, 0.18);
+      border-radius: 12px;
+      padding: 2rem 1.8rem;
+      text-align: center;
+    }
+
+    .message-placeholder {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      line-height: 1.8;
+      color: var(--blush);
+      opacity: 0.6;
+    }
+
+    .message-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3.5vw, 1.25rem);
+      line-height: 1.9;
+      color: var(--champagne);
+      display: none;
+      white-space: pre-line;
+    }
+
+    .message-sign {
+      margin-top: 1.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      opacity: 0.7;
+      display: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid rgba(201,149,108,0.1);
+    }
+
+    .footer-heart {
+      font-size: 1.1rem;
+      color: var(--rose-gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .footer-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      color: var(--rose-gold);
+      opacity: 0.4;
+      margin-top: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 400px) {
+      .countdown-grid { gap: 0.5rem; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 640px) {
+      section { padding: 4rem 2rem; }
+      .photo-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8,8,24,0.95);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85svh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--rose-gold);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── PHOTO UPLOAD HINT ── */
+    .upload-hint {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      opacity: 0.5;
+      text-align: center;
+      margin-top: 0.8rem;
+    }
+
+  </style>
+</head>
+<body>
+
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow reveal">A celebration awaits</p>
+    <h1 class="hero-name reveal">Pushpa</h1>
+    <p class="hero-subtitle reveal">The world blooms a little more<br>because you're in it.</p>
+    <div class="divider reveal"></div>
+    <p class="hero-eyebrow reveal" style="margin-bottom:0; font-size: clamp(0.65rem, 2.8vw, 0.82rem);">23rd July · A Day Just for You</p>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-section reveal">
+    <p class="section-label">Counting down to your special day</p>
+    <div class="countdown-grid">
+      <div class="countdown-item">
+        <div class="countdown-ring">
+          <svg viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="44"/>
+            <circle class="ring-fill" id="ring-days" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
+          </svg>
+          <div class="countdown-num" id="num-days">--</div>
+        </div>
+        <span class="countdown-label">Days</span>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-ring">
+          <svg viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="44"/>
+            <circle class="ring-fill" id="ring-hours" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
+          </svg>
+          <div class="countdown-num" id="num-hours">--</div>
+        </div>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-ring">
+          <svg viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="44"/>
+            <circle class="ring-fill" id="ring-mins" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
+          </svg>
+          <div class="countdown-num" id="num-mins">--</div>
+        </div>
+        <span class="countdown-label">Minutes</span>
+      </div>
+      <div class="countdown-item">
+        <div class="countdown-ring">
+          <svg viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="44"/>
+            <circle class="ring-fill" id="ring-secs" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
+          </svg>
+          <div class="countdown-num" id="num-secs">--</div>
+        </div>
+        <span class="countdown-label">Seconds</span>
+      </div>
+    </div>
+    <p class="birthday-msg" id="bday-msg" style="display:none;">🌸 Happy Birthday, Pushpa! 🌸</p>
+  </div>
+
+  <!-- PHOTOS -->
+  <section class="photos-section reveal">
+    <p class="section-label" style="text-align:center;">A glimpse of you</p>
+    <div class="photo-grid" id="photo-grid">
+      <!-- 6 slots -->
+    </div>
+    <p class="upload-hint">Tap a frame to add your photo</p>
+  </section>
+
+  <!-- MUSIC -->
+  <section class="reveal">
+    <p class="section-label" style="text-align:center;">Our song for you</p>
+    <div class="music-player">
+      <div class="music-artwork" id="music-artwork">🎵</div>
+      <div class="music-info">
+        <p class="music-title" id="music-title">Your Special Song</p>
+        <p class="music-sub" id="music-sub">Upload a song below · 🎶</p>
+      </div>
+      <div style="width:100%">
+        <div class="progress-bar" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="time-row">
+          <span id="time-current">0:00</span>
+          <span id="time-total">0:00</span>
+        </div>
+      </div>
+      <div class="music-controls">
+        <button class="ctrl-btn" id="btn-rewind" title="Rewind 10s">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.49"/></svg>
+        </button>
+        <button class="ctrl-btn play-btn" id="btn-play" title="Play/Pause">
+          <svg id="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg id="pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-fwd" title="Forward 10s">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.49-4.49"/></svg>
+        </button>
+      </div>
+      <label class="upload-song-btn">
+        ♪ Upload Your Song
+        <input type="file" accept="audio/*" id="song-input" />
+      </label>
+    </div>
+    <audio id="audio-player"></audio>
+  </section>
+
+  <!-- MESSAGE -->
+  <section class="reveal">
+    <p class="section-label" style="text-align:center;">A note from the heart</p>
+    <div class="message-card">
+      <p class="message-placeholder" id="msg-placeholder">
+        Your heartfelt message<br>will appear right here…<br>
+        <span style="font-size:0.8em; opacity:0.5;">( Coming soon, with love )</span>
+      </p>
+      <p class="message-text" id="msg-text"></p>
+      <p class="message-sign" id="msg-sign"></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-heart">♥</div>
+    <p class="footer-text">Made with love · for Pushpa · 23 July</p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">×</button>
+    <img id="lightbox-img" src="" alt="Photo" />
+  </div>
+
+  <script>
+  // ── PETAL CANVAS ──
+  (function() {
+    const canvas = document.getElementById('petals-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, petals = [];
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+
+    function createPetal() {
+      return {
+        x: Math.random() * W,
+        y: -20,
+        size: Math.random() * 6 + 3,
+        speedY: Math.random() * 0.8 + 0.3,
+        speedX: (Math.random() - 0.5) * 0.4,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.02,
+        opacity: Math.random() * 0.5 + 0.15,
+        hue: Math.random() > 0.5 ? '#C9956C' : '#F2C4B2',
+      };
+    }
+
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha = p.opacity;
+      ctx.fillStyle = p.hue;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 1.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      if (petals.length < 55) petals.push(createPetal());
+      petals.forEach((p, i) => {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.y * 0.01) * 0.3;
+        p.angle += p.spin;
+        drawPetal(p);
+        if (p.y > H + 20) petals[i] = createPetal();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+  })();
+
+  // ── COUNTDOWN ──
+  function updateCountdown() {
+    const now = new Date();
+    const year = now.getMonth() > 6 || (now.getMonth() === 6 && now.getDate() >= 23)
+      ? now.getFullYear() + 1
+      : now.getFullYear();
+    const target = new Date(year, 6, 23, 0, 0, 0); // July = month 6
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById('bday-msg').style.display = 'block';
+      ['days','hours','mins','secs'].forEach(k => {
+        document.getElementById('num-' + k).textContent = '00';
+      });
+      return;
+    }
+
+    const totalSecs = Math.floor(diff / 1000);
+    const secs = totalSecs % 60;
+    const mins = Math.floor(totalSecs / 60) % 60;
+    const hours = Math.floor(totalSecs / 3600) % 24;
+    const days = Math.floor(totalSecs / 86400);
+
+    const setRing = (id, value, max) => {
+      const circ = 276.46;
+      const offset = circ - (value / max) * circ;
+      document.getElementById('ring-' + id).style.strokeDashoffset = offset;
+      document.getElementById('num-' + id).textContent = String(value).padStart(2, '0');
+    };
+
+    setRing('days', days % 365, 365);
+    setRing('hours', hours, 24);
+    setRing('mins', mins, 60);
+    setRing('secs', secs, 60);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── PHOTO SLOTS ──
+  const grid = document.getElementById('photo-grid');
+  const photoFiles = [
+    'Photos/PHOTO-1.jpg',
+    'Photos/PHOTO-2.jpg',
+    'Photos/PHOTO-3.jpg',
+    'Photos/PHOTO-5.jpg',
+    'Photos/PHOTO-6.jpg',
+    'Photos/PHOTO-7.jpg'
+  ];
+
+  for (let i = 0; i < 6; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'photo-slot';
+    slot.innerHTML = `
+      <span class="slot-icon">🌸</span>
+      <span class="slot-text">Add Photo</span>
+      <img alt="Memory ${i+1}" />
+      <input type="file" accept="image/*" />
+    `;
+    const input = slot.querySelector('input');
+    const img = slot.querySelector('img');
+    const icon = slot.querySelector('.slot-icon');
+    const text = slot.querySelector('.slot-text');
+
+    if (photoFiles[i]) {
+      img.src = photoFiles[i];
+      img.style.display = 'block';
+      icon.style.display = 'none';
+      text.style.display = 'none';
+    }
+
+    input.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        icon.style.display = 'none';
+        text.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Lightbox on click (if image loaded)
+    slot.addEventListener('click', e => {
+      if (img.style.display === 'block' && !e.target.matches('input')) {
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').classList.add('open');
+      }
+    });
+
+    grid.appendChild(slot);
+  }
+
+  document.getElementById('lightbox-close').addEventListener('click', () => {
+    document.getElementById('lightbox').classList.remove('open');
+  });
+  document.getElementById('lightbox').addEventListener('click', e => {
+    if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+  });
+
+  // ── MUSIC PLAYER ──
+  const audio = document.getElementById('audio-player');
+  const playBtn = document.getElementById('btn-play');
+  const playIcon = document.getElementById('play-icon');
+  const pauseIcon = document.getElementById('pause-icon');
+  const artwork = document.getElementById('music-artwork');
+  const progressFill = document.getElementById('progress-fill');
+  const progressBar = document.getElementById('progress-bar');
+  const timeCurrent = document.getElementById('time-current');
+  const timeTotal = document.getElementById('time-total');
+
+  function fmtTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m}:${String(sec).padStart(2,'0')}`;
+  }
+
+  const defaultSong = 'Music/riverbend-serenade.mp3';
+  audio.src = defaultSong;
+  document.getElementById('music-title').textContent = 'Riverbend Serenade';
+  document.getElementById('music-sub').textContent = 'For Pushpa · with love 🎶';
+  audio.load();
+
+  document.getElementById('song-input').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    audio.src = url;
+    const name = file.name.replace(/\.[^.]+$/, '');
+    document.getElementById('music-title').textContent = name;
+    document.getElementById('music-sub').textContent = 'For Pushpa · with love 🎶';
+    audio.load();
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play();
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+      artwork.classList.add('spinning');
+    } else {
+      audio.pause();
+      playIcon.style.display = 'block';
+      pauseIcon.style.display = 'none';
+      artwork.classList.remove('spinning');
+    }
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    const pct = (audio.currentTime / audio.duration) * 100;
+    progressFill.style.width = pct + '%';
+    timeCurrent.textContent = fmtTime(audio.currentTime);
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    timeTotal.textContent = fmtTime(audio.duration);
+  });
+
+  audio.addEventListener('ended', () => {
+    playIcon.style.display = 'block';
+    pauseIcon.style.display = 'none';
+    artwork.classList.remove('spinning');
+    progressFill.style.width = '0%';
+    timeCurrent.textContent = '0:00';
+  });
+
+  progressBar.addEventListener('click', e => {
+    if (!audio.duration) return;
+    const rect = progressBar.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    audio.currentTime = pct * audio.duration;
+  });
+
+  document.getElementById('btn-rewind').addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 10); });
+  document.getElementById('btn-fwd').addEventListener('click', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); });
+
+  // ── MESSAGE ──
+  window.setMessage = function(msg, sign) {
+    document.getElementById('msg-placeholder').style.display = 'none';
+    const t = document.getElementById('msg-text');
+    const s = document.getElementById('msg-sign');
+    t.textContent = msg;
+    t.style.display = 'block';
+    if (sign) { s.textContent = sign; s.style.display = 'block'; }
+  };
+
+  setMessage(`Hey Pushpa, wishing you a very Happy Birthday in advance! God bless you.
+I hope you achieve everything you have dreamed of and that God fulfills your every wish.
+This is the day the world was blessed with the most amazing, beautiful, and down-to-earth person.
+I hope your smile never fades away, and that health and wealth are always in your favor.
+I am so glad to have you in my life.
+Happiest of birthdays in advance, Pushpa!`, '— With love');
+
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
